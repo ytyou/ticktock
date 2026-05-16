@@ -450,8 +450,8 @@ HttpServer::recv_http_data_cont(HttpConnection *conn)
         int offset = conn->offset;
         if ((buff[offset] == 'P') || (buff[offset] == 'G'))
         {
-            if ((std::strncmp(&buff[offset], "GET ", 4) == 0) &&
-                (std::strncmp(&buff[offset], "PUT ", 4) == 0) &&
+            if ((std::strncmp(&buff[offset], "GET ", 4) == 0) ||
+                (std::strncmp(&buff[offset], "PUT ", 4) == 0) ||
                 (std::strncmp(&buff[offset], "POST ", 5) == 0))
             {
                 // this appears to be the beginning of a new request

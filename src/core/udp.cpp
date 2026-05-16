@@ -68,7 +68,9 @@ UdpListener::receiver()
 
     retval = bind(m_fd, (const sockaddr*)&addr, sizeof(addr));
     if (retval == -1)
-        Logger::error("Failed to bind(%d), errno: %d", m_port, errno);
+        Logger::error("Failed to bind(udp port:%d), errno: %d", m_port, errno);
+    else
+        Logger::info("UDP Server is listening on port %d", m_port);
 
     // adjust receive buffer size
 /*
@@ -193,6 +195,7 @@ UdpListener::process_one_line(char *line)
 
     Logger::trace("udp process_one_line: %s", line);
 
+    if (std::strncmp(line, "put ", 4) == 0) line += 4;
     if (! dp.from_plain(line)) return false;
 
     return Tsdb::add_data_point(dp, false);

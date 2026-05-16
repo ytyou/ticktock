@@ -330,6 +330,7 @@ TcpServer::listen(int port, int listener_count)
         return -1;
     }
 
+    Logger::info("TCP Server is listening on port %d", port);
     return fd;
 }
 
